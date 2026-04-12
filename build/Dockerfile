@@ -1,0 +1,31 @@
+FROM ubuntu:latest
+
+RUN apt-get update
+RUN apt-get install -y build-essential cmake git wget \
+  libopenblas-dev pkg-config libssl-dev
+RUN rm -rf /var/lib/apt/lists/*
+
+WORKDIR /llama
+RUN git clone --depth 1 https://github.com/ggml-org/llama.cpp.git .
+
+ENV CFLAGS="-O3 -march=native -mtune=native"
+ENV CXXFLAGS="-O3 -march=native -mtune=native"
+
+RUN cmake -B build \
+  -DGGML_BLAS=ON \
+  -DGGML_NATIVE=ON \
+  -DGGML_BLAS_VENDOR=OpenBLAS \
+  -DCMAKE_BUILD_TYPE=Release
+
+RUN cmake --build build -j8
+
+CMD ["sh", "-c", "\
+  ./build/bin/llama-server \
+  --host 0.0.0.0 \
+  -m /models/$MODEL \
+  -t $(nproc) \
+  --ctx-size 4096 \
+  --batch-size 512 \
+  --ubatch-size 256 \
+  --mlock \
+"]
