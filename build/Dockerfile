@@ -1,4 +1,4 @@
-FROM ubuntu:latest
+FROM ubuntu:latest AS builder
 
 RUN apt-get update
 RUN apt-get install -y build-essential cmake git wget \
@@ -19,8 +19,19 @@ RUN cmake -B build \
 
 RUN cmake --build build -j8
 
+FROM ubuntu:24.04
+
+RUN apt-get update
+RUN apt-get install -y --no-install-recommends apt-utils
+RUN apt-get install -y libopenblas0 libgomp1
+RUN rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /llama/build/bin/ /app/bin/
+
+ENV LD_LIBRARY_PATH=/app/bin
+
 CMD ["sh", "-c", "\
-  ./build/bin/llama-server \
+  /app/bin/llama-server \
   --host 0.0.0.0 \
   -m /models/$MODEL \
   -t $(nproc) \
