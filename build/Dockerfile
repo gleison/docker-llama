@@ -37,4 +37,6 @@ CMD ["sh", "-c", "/app/bin/llama-server \
   --ctx-size ${CTX_SIZE:-4096} \
   --batch-size ${BATCH_SIZE:-512} \
   --ubatch-size ${UBATCH_SIZE:-256} \
+  --reasoning-format none \
+  --chat-template ${CHAT_TEMPLATE:-auto} \
   --mlock"]
