@@ -1,7 +1,7 @@
 FROM ubuntu:latest AS builder
 
 RUN apt-get update
-RUN apt-get install -y build-essential cmake git wget \
+RUN apt-get install -y apt-utils build-essential cmake git wget \
   libopenblas-dev pkg-config libssl-dev
 RUN rm -rf /var/lib/apt/lists/*
 
@@ -34,9 +34,9 @@ CMD ["sh", "-c", "\
   /app/bin/llama-server \
   --host 0.0.0.0 \
   -m /models/$MODEL \
-  -t $(nproc) \
-  --ctx-size 4096 \
-  --batch-size 512 \
-  --ubatch-size 256 \
+  -t ${N_THREADS:-$(nproc)} \
+  --ctx-size $CTX_SIZE \
+  --batch-size $BATCH_SIZE \
+  --ubatch-size $UBATCH_SIZE \
   --mlock \
 "]
