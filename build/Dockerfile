@@ -30,13 +30,11 @@ COPY --from=builder /llama/build/bin/ /app/bin/
 
 ENV LD_LIBRARY_PATH=/app/bin
 
-CMD ["sh", "-c", "\
-  /app/bin/llama-server \
+CMD ["sh", "-c", "/app/bin/llama-server \
   --host 0.0.0.0 \
   -m /models/$MODEL \
-  -t ${N_THREADS:-$(nproc)} \
-  --ctx-size $CTX_SIZE \
-  --batch-size $BATCH_SIZE \
-  --ubatch-size $UBATCH_SIZE \
-  --mlock \
-"]
+  -t ${N_THREADS:-8} \
+  --ctx-size ${CTX_SIZE:-4096} \
+  --batch-size ${BATCH_SIZE:-512} \
+  --ubatch-size ${UBATCH_SIZE:-256} \
+  --mlock"]
