@@ -30,9 +30,8 @@ COPY --from=builder /llama/build/bin/ /app/bin/
 
 ENV LD_LIBRARY_PATH=/app/bin
 
-CMD ["sh", "-c", "/app/bin/llama-server -c 0 \
+CMD ["sh", "-c", "/app/bin/llama-server -hf ${MODEL:-"google/gemma-4-26B-A4B-it"} -c 0 \
   --host 0.0.0.0 --port 8033 \
-  -m /models/$MODEL \
   -t ${N_THREADS:-8} \
   --ctx-size ${CTX_SIZE:-4096} \
   --batch-size ${BATCH_SIZE:-512} \
