@@ -30,13 +30,11 @@ COPY --from=builder /llama/build/bin/ /app/bin/
 
 ENV LD_LIBRARY_PATH=/app/bin
 
-CMD ["sh", "-c", "/app/bin/llama-server \
-  --host 0.0.0.0 \
-  -m /models/$MODEL \
+CMD ["sh", "-c", "/app/bin/llama-server -c 0 \
+  --jinja --host 0.0.0.0 --port 8033 \
+  --models-dir /models \
   -t ${N_THREADS:-8} \
   --ctx-size ${CTX_SIZE:-4096} \
   --batch-size ${BATCH_SIZE:-512} \
   --ubatch-size ${UBATCH_SIZE:-256} \
-  --reasoning-format none \
-  --chat-template ${CHAT_TEMPLATE:-auto} \
   --mlock"]
