@@ -36,5 +36,4 @@ CMD ["sh", "-c", "/app/bin/llama-server -c 0 \
   -t ${N_THREADS:-8} \
   --ctx-size ${CTX_SIZE:-4096} \
   --batch-size ${BATCH_SIZE:-512} \
-  --ubatch-size ${UBATCH_SIZE:-256} \
-  --mlock"]
+  --ubatch-size ${UBATCH_SIZE:-256}"]
