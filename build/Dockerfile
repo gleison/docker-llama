@@ -17,7 +17,7 @@ RUN cmake -B build \
   -DGGML_BLAS_VENDOR=OpenBLAS \
   -DCMAKE_BUILD_TYPE=Release
 
-RUN cmake --build build -j8
+RUN cmake --build build -j4
 
 FROM ubuntu:24.04
 
@@ -33,6 +33,7 @@ ENV LD_LIBRARY_PATH=/app/bin
 CMD ["sh", "-c", "/app/bin/llama-server \
   --jinja --host 0.0.0.0 --port 8033 \
   --models-dir /models \
+  -m ${MODEL:-'/models/Qwen3.5-35B-A3B-Q4_K_M.gguf'} \
   -t ${N_THREADS:-2} \
   --ctx-size ${CTX_SIZE:-4096} \
   --batch-size ${BATCH_SIZE:-512} \
