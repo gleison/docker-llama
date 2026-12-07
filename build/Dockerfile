@@ -1,4 +1,4 @@
-FROM ubuntu:latest AS builder
+FROM ubuntu:24.04 AS builder
 
 RUN apt-get update
 RUN apt-get install -y apt-utils build-essential cmake git wget \
@@ -33,9 +33,9 @@ ENV LD_LIBRARY_PATH=/app/bin
 CMD ["sh", "-c", "/app/bin/llama-server \
   --jinja --host 0.0.0.0 --port 8033 \
   --models-dir /models \
-  -m ${MODEL:-'/models/Qwen3.5-35B-A3B-Q4_K_M.gguf'} \
+  -m ${MODEL:-'/models/Qwen4-35B-A3B-IQ2_XS.gguf'} \
   -t ${N_THREADS:-2} \
-  --ctx-size ${CTX_SIZE:-4096} \
+  --ctx-size ${CTX_SIZE:-131072} \
   --batch-size ${BATCH_SIZE:-512} \
   --ubatch-size ${UBATCH_SIZE:-256} \
   --flash-attn on \
